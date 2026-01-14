@@ -1,0 +1,39 @@
+< ** 웹 개발 / API 할때 필요한 외부모듈 >
+
+1. pip install requests 
+  : HTTP 요청 라이브러리
+
+2. pip insatll flask 
+  : '웹서버' 구축 시 모듈 설치 필요
+
+< ** 데이터분석에 많이 사용되는 외부모듈- 데이터 분석, 과학 계산> 
+
+3. pip install pandas : 데이터프레임 기반 처리
+: 데이터분석할때 n차원 행렬의 구조를 용이하게 만들어주는 모듈
+
+4. pip install numpy
+: 리스트 같은 데이터에 대해 행렬 수학계산을 해 주는 모듈
+
+5. pip install matplotlib : 시각화 라이브러리
+: 숫자 데이터들에 대한 그래프를 쉽게 그려줌(선, 막대, 원, 산점도 그래프)
+
+< ** 자동화 / 시스템 관련 외부모듈> 
+
+6. pip install beautifulsoup4
+  : HTML 파싱
+
+7. pip install selenium : 브라우저 자동화
+: 사람이 하던 웹브라우저의 행동을 파이썬 프로그램이 대신 수행하도록 자동화해 주는 모듈 selunium
+
+8. pip install seaborn : 고급 통계 시각화(아직 배우지는 않았음)
+ 
+< 기 타 >
+
+9. pip install pillow
+ : 이미지 처리
+
+< 외부모듈은 더 많이 있으나 아직 배우지 않음 >
+
+10.  pip install openpyxl 설치(엑셀파일 읽고 쓰기)
+
+11.  pip install pyinstaller 설치(실행파일 만들어주는 도구)
