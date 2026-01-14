@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>box model style</title>
+        <meta charset="utf-8">
+
+        <!-- 내부 스타일시트-->
+        <style>
+            p.aa{
+                border-style: solid; /*선두께는 3px. 색상은 black*/
+                border-top-style: dotted;
+
+                /*선 두께*/
+                border-width: medium;
+                border-bottom-width: 8px;
+
+                /*선 색상*/
+                border-color: red;
+                border-right-color: #0000FF;
+
+                /* 모서리 둥글게 */
+                border-radius: 20px;
+                border-bottom-left-radius: 0px;
+                border-top-right-radius: 0px;
+
+                /* 경계선을 이미지로. (권장하지 않음)*/
+                /* 선 두께가 얇으면.. 그림이 너무 작게 그려짐*/
+                border: 30px solid transparent ; /*축약형*/
+
+                border-image: url("./image/border.png");
+                border-image-slice: 30 30; /*높이 너비 (그림을 9조각)*/
+                border-image-repeat: stretch; /*default*/
+                border-image-repeat: round; 
+
+                /*요소크기 지정 스타일 속성(요소의 크기는 block요소만 적용됨)*/
+                width: 70%;
+                height: 300px;                
+                margin-left: 15%;
+                /* 요소를 가운데 정렬할때.. 왼쪽 마진을 계산하는 것이 번거롭고 용이하지 않을 수 있음.*/
+                /* 요소를 중앙정렬할때 사용하기 좋은 자동 마진*/
+                margin-left: auto;
+                margin-right: auto;
+                margin: 0 auto;
+            }
+
+            /* 인라인 요소에 너비를 지정해보기!! 안됨.*/
+            a{width: 300px; background-color: aqua;}
+            em{width: 100%; background-color: antiquewhite;}
+
+            /* 인라인 요소중에 너비가 조절되는 요소들(inline-block요소 라고 부름)*/
+            img{width: 500px; border: 1px solid black;}
+            input{width: 100%;}
+
+            /* 블럭요소는 공간이 옆에 있어도 다른 요소가 오지 않음*/
+            #p1{border:1px solid black; width: 200px;}
+            #p2{border:1px solid black; width: 200px;}
+
+
+        </style>
+
+    </head>
+    <body>
+
+        <!--1. 경계선 스타일링 -->
+        <p class="aa">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Explicabo unde, nihil temporibus magnam, dolor dolore inventore rerum accusantium, accusamus laboriosam nam repellat? Velit inventore alias suscipit architecto veniam quisquam qui?
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Exercitationem nisi repellendus minus facere reiciendis voluptatum voluptas, velit dolore accusantium magni natus odit quaerat sapiente accusamus consequatur necessitatibus iste id. Ducimus.
+        </p>
+
+        <hr>
+
+        <!-- 2. 요소의 크기 스타일 속성 (block요소만 사이즈가 조절됨. 인라인은 안됨) -->
+        <!--인라인 요소--> 
+        <a href="">Google</a>
+        <em>nice to meet you</em> 
+
+        <!--인라인 요소 중에서 너비가 조절되는 요소가 존재함-->
+        <img src="./image/image.png" alt="image">
+        <input type="text">
+
+        <!--블럭요소의 너비가 작아져서 옆에 공간이 있어도 다른 요소들은 옆에 놓여지지 않음-->
+        <p id="p1">Hello</p>
+        <p id="p2">Nice</p>
+
+        <!-- /// -->
+        <strong> WEB</strong>
+        <style>
+            strong{border: 1px solid red; margin-left: auto;}
+        </style>
+        <hr>
+
+        <!-- margin사용시 주의점. 마진을 겹쳐짐 (음수 마진도 있다. 요소가 겹칠수도 있음)-->
+         <div class="margin">
+            <p id="p3">p4</p>
+            <p id="p4">p4</p>
+         </div>
+
+         <style>
+            .margin{
+                border: 3px solid black;
+            }
+
+            #p3{background-color: red; margin: 0px; margin-bottom: 10px;}
+            #p4{background-color: green; margin: 0px; margin-top: 10px;}
+         </style>
+         <hr>
+         <!-- 3.배경...색상, 이미지 -->
+         <p class="bg">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum maxime at reprehenderit perspiciatis excepturi ducimus fugit ipsum pariatur, modi optio voluptatibus consequatur repellendus corporis, quisquam iusto. Consequatur, dignissimos quisquam. Harum?
+            Lorem ipsum dolor sit amet consectetur, adipisicing elit. Rem dicta sunt voluptas voluptatum quasi officia officiis fuga asperiores beatae deserunt eaque sequi vel, autem quae at perferendis porro eius natus.
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Aspernatur sint possimus vitae atque ipsa! Ipsa quae aperiam at aspernatur quam atque quas? Earum sit cum sequi nesciunt expedita quae non!
+
+         </p>
+         <style>
+            .bg{background-color: antiquewhite;
+                background-image: url("./image/image.png");
+                background-size: 200px 200px;
+                background-repeat: repeat;
+                background-repeat: repeat-x;
+                background-repeat: repeat-y;
+                background-repeat: no-repeat;
+                background-position: center;
+                background-position: top right;
+                
+            }
+         </style>
+
+         <!-- 배경이미지가 요소에 어떻게 붙아있는지 속성-->
+          <p class="attach">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Velit facere iure voluptates minus perspiciatis asperiores neque explicabo. Aliquam, molestias neque? Illum molestiae debitis unde ipsam expedita molestias dicta rerum maiores.
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam, nihil, error hic non numquam deserunt modi autem rem eaque quo illum sit accusantium nisi voluptatum possimus recusandae soluta provident fuga!
+            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima ex sequi, autem pariatur nulla odio eum asperiores dicta magnam illum suscipit exercitationem ad rerum cumque ullam qui itaque repellendus consectetur?
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum nihil molestiae dolore magnam ipsum rem reprehenderit id, expedita, qui pariatur aut esse minus? Tempore cupiditate necessitatibus et accusantium, dolor quas?
+            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Maiores corrupti suscipit laborum optio magni eligendi. Error illo repudiandae quam, et id maiores, porro omnis perferendis earum iusto excepturi voluptate distinctio.
+            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Debitis, id harum consequuntur ab dignissimos quae mollitia. Animi eligendi, quasi alias cupiditate libero culpa necessitatibus iusto vitae debitis quidem saepe placeat!
+
+          </p>
+
+          <style>
+
+            p.attach{
+                border: 1px solid black;
+
+                width: 60%;
+                height: 300px;
+                overflow: scroll;
+                margin-left: auto;
+                margin-right: auto;
+
+                background-image: url('./image/image.png');
+                background-size: 200px 100px;
+                background-repeat: no-repeat;
+                background-position: center;
+
+                background-attachment: scroll; /*요소가 스크로로되면 같이 스크롤*/
+                background-attachment: local; /*콘텐츠의 배경이 됨*/
+                background-attachment: fixed; /*웹 브라우저 body영역을 기준으로 위치함*/
+
+            }
+
+
+          </style>
+
+
+
+
+
+
+
+        
+    </body>
+</html>

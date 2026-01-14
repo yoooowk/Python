@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js object</title>
+
+    <script>
+
+        // js스크립트에서 객체의 2가지 종류
+        // 1.내장된객체: document, window, navigation....etc.....Date. String, Number,Array
+        // 2.사용자(개발자)정의 객체
+
+        // 객체가 필요한 이유를 소개...
+
+        // [이름, 나이]를 저장 -- 학생이 10명이며..
+        var name= 'sam';
+        var age= 20;
+
+        var name1= 'robin';
+        var age1= 23;
+
+        // 학생10명의 데이터를 만들어 관리하기 짜증...
+
+        // [이름과 나이] 묶어서 만들자..객체(멤버변수 2개짜리)
+        var person={name:'sam', age:20};
+        var person2={name:'robin', age:23};
+        var person3={name:'park', age:25};
+
+        // [이름, 나이] 출력해보기
+        document.write('이름 :' + person.name + "<br>");
+        document.write('나이 :' + person.age + "<br>");
+        document.write('<br>');
+
+        // 이런식으로 여러명 출력코드 번거롭고 길고....짜증
+
+        // 특정기능을 써놓은 코드의 덩어리...즉 '[함수]'를 이용해보자.조금더 효율적으로 코딩하기******************
+        function show_person(name, age){
+            document.write('이름:'+ name + "<br>");
+            document.write('나이:'+ age + "<br>");
+            document.write('<br>');
+        }
+
+        // 출력기능 함수를 이용하여 객체의 멤버값들을 효울적으로 출력하기
+        show_person(person.name, person.age);
+        show_person(person2.name, person2.age);
+        show_person(person3.name, person2.age);
+
+        // 하지만 값을 잘못전달하면 객체 덩어리의 멤버값이 잘못 전달될 여지 있음, 즉 실수 할수있음.
+
+        // 가만보니,, 결국 출력해주는 기능이 person의 멤버값들임..
+        //즉, person이 스스로 가지고 있는값이니 이 값을 출력기능을 굳이 밖에 만들지 말고
+        //객체가 스스로 본인의 멤버값을 출력하는 기능함수가 내장되어 있으면 더 편하지 않을까??**********888
+        // person.출력(); 이런기능이 있다면...
+
+
+        // 4번째 학생은 본인 스스로 멤버값[나이, 이름]출력하는 기능이 있다면 실수 여지가 줄어들수 있음
+        var person4= {
+            name:'hong',  //속성: 멤버변수
+            age:30,        //속성: 멤버변수
+            show: function(){
+                document.write('이름:'+this.name+"<br>");  //"this"키워드: 멤버를 지칭하는 키워드
+                document.write('나이:'+this.age+"<br>");   //"this"키워드: 멤버를 지칭하는 키워드
+                document.write('<br>');               
+            }
+        }
+        person4.show();
+        //객체 안에 그 멤버값을 제어하는 기능함수를 넣어 놓으면 더 효울적으로 객체관리가 가능함
+        //단, 단점 5번째 학생 만들려면....
+        var person5= {
+            name:'kim',  //속성: 멤버변수
+            age:35,        //속성: 멤버변수
+            show: function(){
+                document.write('이름:'+this.name+"<br>");  //"this"키워드: 멤버를 지칭하는 키워드
+                document.write('나이:'+this.age+"<br>");   //"this"키워드: 멤버를 지칭하는 키워드
+                document.write('<br>');
+            }
+        }   
+
+
+        // 그래서 객체를 만들면서 설계하지 말고
+        // 미리 설계만 해놓고 필요할때 그 설계대로 객체를 생성하여 사용하면 더 효율적
+        //미리설계하는 문법. '생성자 함수'라 부름 *******************************************************
+        function Person(name, age){
+            this.name= name;  //멤버변수
+            this.age= age; //멤버함수
+            this.show= function(){
+                document.write('이름:'+this.name+"<br>"); 
+                document.write('나이:'+this.age+"<br>");
+                document.write('<br>');  
+            }
+        }
+
+        //생성자 함수를 정의했다고 객체가 된것은 아님, 단지 설계임. 객체의 모양을 설계*******************************
+
+        var p6= new Person('lee', 35);
+        p6.show();
+
+        var p7= new Person('son', 40);
+        p7.show();
+
+        var p8= new Person('yoo', 45);
+        p8.show();
+
+
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

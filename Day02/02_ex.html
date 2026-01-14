@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>ex</title>
+        <meta charset="utf-8">
+    </head>
+    <body>
+        
+        <!-- 1.audio -->
+        <audio src="./audio/old_pop.mp3" autoplay="autoplay" controls="controls">
+            브라우저가 audio 태그를 지원하지 않으면 보이는 글씨
+         </audio>
+         <!-- 브라우저에 따라 음원에  -->
+        <audio autoplay controls>
+            <source src="./audio/old_pop.mp3" type="audio/mp3">  
+            <source src="./audio/old_pop.wav" type="audio/wav">
+            <source src="./audio/old_pop.ogg" type="audio/ogg">
+
+        </audio>
+
+        <!-- 파일변환 사이트 : onlone-convert.co -->
+
+        <hr>
+        <!-- 2. video -->
+        <video controls="controls" width="300">
+            <source src="./video/movie.ogv" type="video/ogg">
+
+         </video>
+         <!-- muted와 함꼐 오토 플래이 가능 -->
+
+         <video controls width="500" poster="./image/dog.png" autoplay muted>
+            <source src="./video/trailer.mp4" type="video/mp4">
+            <source src="./video/trailer.webm" type="video/webm">
+            <source src="./video/trailer.ogv" type="video/ogg">
+
+             </video>
+
+             <hr>
+        <!-- pdf파일을 보기 위해 사용하는 요소 -->
+         <embed src="./pdf/aaa.pdf" type="application/pdf">
+        <!-- embed는 오래되어서  모바일에서 안되는 이슈가 있어-->
+         <object data="./pdf/aaa.pdf" type="application/pdf"></object>
+         <object data="./pdf/aaa.pdf" type="application/pdf" width="50%" height="300"></object>
+         
+        <!-- 현재는 iframe권장 -->
+        <hr>
+    <!-- 4. iframe [inline frame - 다른 html문서를 현재 문서 안에 그려내는 요소] -->
+        <iframe src="./01_table.html" frameborder="1"></iframe>  
+        <iframe src="./01_table.html" frameborder="0"></iframe>  
+        <!-- !프레임이 크면 스크롤은 그려지지 않음 마치 원래 그 html인 작성되어있는거처럼 보임 -->
+        <hr>
+
+        <iframe src="../Day01/01_ex.html" frameborder="0" height="300"></iframe>
+<hr>
+        <!-- 다른 웹서버의 페이지도 열림. 단 javascript로 동적으로 그리는 웹문서는 안 그려질수 있음 -->
+        <iframe src="https://www.google.com" frameborder="0"></iframe>
+        <iframe src="https://www.w3c.org" frameborder="0"></iframe>
+        <iframe src="https://dshop.dietshin.com/main.asp" frameborder="0"></iframe>
+
+<hr>
+<!-- 하이퍼링크 요소(anchor)를 이용하여 iframe에 특정 웹페이지가 열리게 -->
+        <iframe src="" frameborder="1" width="500" height="300" name="aaa"></iframe>
+        <a href="https://www.daum.net" target="aaa">다음 사이트 열기</a>
+        <hr>
+
+        <!-- emed or object===> iframe -->
+         <iframe src="./pdf/aaa.pdf" frameborder="0" width="100%" height="=300"></iframe>
+
+         <hr>
+
+         <!-- 5.논리적 영역구분을 위한 요소 : div, span -->
+        <div style="background-color: yellow; border: 2px solid red; padding-left: 20px;">
+            <h2>TITLE</h2>
+            <P>This is mess....</P>
+        </div>
+
+        <!-- div의 블럭요소 특징 -->
+         <p>
+            안녕하세요. 나는 <div style="color: blue;">홍길동</div> 입니다.
+         </p>
+
+        <!-- span요소의 인라인요소 특징 -->
+         <p>
+            안녕하세요. 나는 <span style="color: blue;">홍길동</span> 입니다.
+         </p>
+
+
+         <hr>
+
+         <!-- 이런 div의 특징을 이용하여 웹페이지 전체 레이아웃 영역을 구분할때 많이 사용 -->
+        <div id="wrap">
+            <div id="header" style="border: 1px dotted black;">Header</div>
+            <div id="nav" style="border: 1px dotted black;">Menu</div>
+            <div id="main" style="border: 1px dotted black; height: 300px;">Main content</div>
+            <div id="footer" style="border: 1px dotted black;">Footer</div>
+        </div>
+
+
+
+
+
+
+
+
+
+    </body>
+</html>

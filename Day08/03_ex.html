@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>anchor & list</title>
+        <meta charset="utf-8">
+    
+
+        <!-- 내부 스타일 시트 -->
+         <style>
+            a:link{color: violet;}
+            a:visited{color: green;}
+            a:hover{color: red; font-size: 2em;}
+            a:active{color: yellow;}
+
+            P:hover{background-color: greenyellow;}
+
+            img{width: 200px; border: 2px solid black; background-color: antiquewhite; border-radius: 10px;}
+            img:hover{background-color: gray; width: 230px;}
+        
+         </style>
+    </head>
+
+    <body>
+        
+        <!-- anchor에 사용했던 스타일 -->
+         <a href="https://www.perplexity.ai">perplexity</a>
+
+         <!-- 일반요소에도 :hover같은 의사 선택자 적용 가능 -->
+          <p>Hello web</p>
+          <img src="./image/image.png" alt="image">
+
+          <hr>
+
+          <ul>
+            <li>HTML5</li>
+            <LI>CSS3</LI>
+            <li>javascript</li>
+          </ul>
+          <style>
+            ul{list-style-type: disc;} /*default*/
+            ul{list-style-type: circle;}
+            ul{list-style-type: square;}
+            ul{list-style-type: square ; list-style-position: inside;}
+            ul{list-style-type: none;}
+            ul{list-style-image: url(./image/border.png);} /*사이즈 조절이 안되서 거의 사용 안함*/
+          </style>
+          <hr>
+
+          <ol>
+            <li>HTML</li>
+            <LI>CSS3</LI>
+            <LI>javascript</LI>
+          </ol>
+          <style>
+            ol{list-style-type: lower-alpha;}
+            ol{list-style-type: lower-latin;}
+            ol{list-style-type: lower-roman;}
+            ol{list-style-type: lower-greek;}
+            ol{list-style-type: upper-alpha;}
+            ol{list-style-type: decimal;}
+            ol{list-style-type: decimal-leading-zero;}
+          </style>
+    </body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>input element</title>
+        <meta charset="utf-8">
+        <body>
+            
+            <h2>input element test</h2>
+            <!-- 기본 글씨 ...한줄입력만 가능 -->
+            <input type="text" size="40">
+            <br>
+            <!-- 비밀번호 입력요소. 입력된 글씨가 가려짐 -->
+            <input type="password">
+            <br>
+            <!-- 라디오버튼 single choice -->
+            라디오버튼 : 
+            <input type="radio" name="rg" value="aaa">aaa
+            <input type="radio" name="rg" value="bbb">bbb
+            <hr>
+
+            <!-- label 요소이용 주변 글씨만을 눌렀을땨 라디오 버튼이 클릭되도록... -->
+            <input type="radio" name="rg2" id="rb1" checked="checked" value="male">
+            <label for="rb1">남성</label>
+
+            <input type="radio" name="rg2" id="rb2"value="female">
+            <label for="rb2">여성</label>
+            <!-- php에서는 선택된 라디오버튼요소의 value값이 전송됨. [식별자 : rg2] -->
+            <hr>
+
+             <!-- 다중선택요소 : check box 버튼 -->
+            <label><input type="checkbox" name="fruits" value="apple" checked>사과</label>
+            <label><input type="checkbox" name="fruits" value="banana">바나나</label>
+            <label><input type="checkbox" name="fruits" value="orange" checked>오렌지</label>
+
+            <!-- php에는 선택된 value값들이 배열[]로 전달됨 -->
+
+
+            <hr>
+
+            <!-- 제출버튼, 초기화버튼 form요소 안에 있을때반 가능-->
+             <input type="submit" value="전송">
+             <input type="reset" value="초기화">
+             <br>
+
+            <!-- type버튼  -->
+              <input type="button" value="중복체크" onclick="alert('중복된 아이디 입니다')">
+
+              <br>
+              <!-- button 요소 (요소(글씨)를 쓸수있다)-->
+               <button onclick="alert('clicked')"><strong>눌러주세요</strong></button>
+
+            <!-- 버튼요소안에 이미지를 배치할수도 있음 -->
+                <button><img src="./image/apple.jpeg" alt="독사과 이미지 버튼" width="100"></button>
+
+                <br>
+
+            <!-- type이 "image"버튼 [submit타입과 같은 역할] -->
+            <input type="image" src="./image/apple.jpeg" width="100" onclick="alert('눌렀어!!')">
+            <hr>
+
+
+            <!-- 여러줄을 입력 요소 -->
+             <label for="in_msg">여러줄 입력 :</label> <br>
+             <textarea name="msg" id="in_msg" cols="40" rows="5"></textarea>
+             <hr>
+
+             <!--콤보박스 : select요소  -->
+             <select name="sel">
+                <option value="">선택해주세요</option>
+                <option value="aa">aaa</option>
+                <option value="bb">bbb</option>
+                <option value="cc">ccc</option>
+            
+            <!-- 옵션그룹 -->
+             <select name="food">
+                <optgroup label="중식">
+                    <option value="짜장">짜장면</option>
+                    <option value="짬뽕">짬뽕</option>
+                    <option value="볶음">복음밥</option>
+                </optgroup>
+                <optgroup label="한식">
+                    <option value="김밥">김밥</option>
+                    <option value="비빔밥">비빔밥</option>
+                    <option value="불고기">불고기</option>
+                </optgroup>
+                </select>
+                <hr>
+
+                <!-- 입력영역 구분요소 -->
+                 <fieldset>
+                    <legend>필드셋의 제목</legend>
+                    <label>이름 : <input type= "text" name= "name"></label> <br>
+                    <label>주소 : <input type= "text" name= "address"></label>
+
+                 </fieldset>
+
+
+
+        </body>
+    </head>
+</html>

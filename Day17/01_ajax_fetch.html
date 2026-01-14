@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js ajax fetch</title>
+</head>
+<body>
+
+    <!-- 원래는 실제 호스팅 서버에 요청하고 결과를 받아야함 -->
+    <!-- 밴엔드코드와 동시에 작업해야해서 혼란스러워서 간단하게 local에서 서버응답 데이터를 파일로 만들어 실습 -->
+    <!-- 서버에서 대량의 데이터를 응답(respones)해줄때 데이터구분을 위해 3가지 표기형식 사용 [csv, xml, json] -->
+
+    <button onclick="aaa()">get csv</button>
+    <button onclick="bbb()">get xml</button>
+    <button onclick="ccc()">get json</button>
+    <hr>
+    <div id="result">요청결과</div>
+
+    <script>
+        function aaa(){
+            //1.csv 데이터 응답받아 분석(parse)하기
+            //ajax기술은 웹서버환경에서만 가능함..다행이 로컬(내컴퓨터)을 서버로 구동하여 실행해주는 확장프로그램이 vscode에 존재함 [Live Server]
+
+            //ajax기술로 데이터만 요청하기 fetch()라이브러리 함수 사용(내장되어있음)
+            fetch('./user_data.csv')
+            .then(function(response){  //응답객체
+                //응답객체는 데이터를 2진수(binary)형태로 가지고 있음.
+               return response.text();  //텍스트로 바꿔줘 (이것도 시간이 걸려..비동기작업)
+            })
+            .then(function(text){
+                // document.getElementById('result').innerHTML= text;
+                //CSV데이터분석
+                //줄 분리
+                users= text.split('\n');
+                // alert(users.length)
+
+                var s="";
+                for(var i=1; i<user.length; i++){ //제목줄(0)제외]***************************
+                    //한줄데이터 안에서 각 칸들을 분리 ******************************************
+                    var values= users[i].split(','); //***************************************
+
+                    s +="<p>";
+                    s +="name:" + values[0] + "<br>"; //************************************
+                    s +="age:" + values[1] + "<br>";  //************************************
+                    s +="address:" + values[2] + "<br>"; //************************************
+                    s +="</p>";
+
+                }
+                document.getElementById('result').innerHTML= s;
+            })
+
+
+
+        }
+        function bbb(){
+            //xml데이터 받기
+            fetch('./user_data.xml')
+            .then(function(response){
+                return response.text();
+            })
+            .then(function(text){
+                // alert(text);
+                //xml 파싱하기 - parser 객체를 생성하여 분석 //*********************************
+                var parser= new DOMParser();   //*************************
+                //xml 파일을 마치 html의 document객체처럼 해석해달라고 요청
+                var doc= parser.parseFromString(text, 'application/xml');
+
+                //user라는 이름의 태그문을 가진 요소를 찾아오기
+                var users= doc.getElementsByTagName('user');
+                // alert(users.lsength);
+
+                var names= doc.getElementsByTagName('name');
+                var ages= doc.getElementsByTagName('age');
+                var addresses= doc.getElementsByTagName('address');
+
+                // alert(names.length);
+                // alert(ages.length);
+                // alert(addresses.length);
+
+                // alert(names[0]);
+                // alert(names[0].textContent);
+                var s="";
+                for(var i=0; i<users.length; i++){
+                    s +="<p>";
+                    s += names[i].textContent + ":" + ages[i].textContent + "-" + addresses[i].textContent;
+                    s += "</p>" ;
+
+                }
+                document.getElementById('result').innerHTML= s;
+
+            })
+ 
+            
+
+
+
+        }
+        function ccc(){
+            //json데이터 분석 ******************가장 많이 쓰임********************************
+            fetch('./user_data.json')
+            .then(function(response){    //***********
+                return response.text();   //**********
+            })
+            .then(function(text){
+                // alert(text);
+
+                //json문자열을 분석하기
+                var json= JSON.parse(text);  //json string  --> js object
+                //alert(json.users[0].name);
+                var users= json.users;
+
+                s="";
+                for(var i=0; i<users.length; i++){
+                    s += users[i].name + ",";
+                    s += users[i].age + ",";
+                    s += users[i].address + "<br>";
+                }
+                document.getElementById('result').innerHTML= s;
+            })
+
+
+            // fetch()의 장점. 서버응답을 곧바로 json객체로 변환하여 받을수 있음.
+            fetch('./user_data.json')
+            .then(function(response){
+                return response.json();  //응답결과를 json을 분석한 객체로 변환
+            })
+            .then(function(json){
+               // alert(json.users);
+
+                var users= json.users;
+
+                s="";
+                for(var i=0; i<users.length; i++){
+                    s += users[i].name + ",";
+                    s += users[i].age + ",";
+                    s += users[i].address + "<br>";
+                }
+                document.getElementById('result').innerHTML= s;
+            })
+            
+        }
+    </script>
+
+    <hr>
+
+    <!--  WWW.w3school.com-->
+    
+
+
+    <button onclick="ddd()">음반 목록 정보</button>
+    <script>
+        function ddd(){
+            fetch('http://www.w3schools.com/XML/cd_catalog.xml') //다른서버에 접속을 요청하면 CORS정책 이슈로 인해 안되는 경우 허다함
+            .then(function(res){
+                return res.text();
+
+            })
+            .then(function(text){
+                alert(text);
+            })
+        }
+    </script>
+
+    <hr>
+
+    <button onclick="eee()">음반목록정보 요청을 내 웹 서버에게 대신 요청하기 </button>
+    <script>
+        function eee(){
+            fetch('./openapi.php')
+            .then(function(res){
+                return res.text()
+            })
+            .then(function(text){
+                alert(text);
+            })
+        }
+    </script>
+        
+
+    
+    
+    
+
+    
+
+
+</body>
+</html>

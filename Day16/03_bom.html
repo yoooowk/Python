@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js bom</title>
+</head>
+<body>
+
+    <!--bom : 웹브라우저의 기능들을 제어하는 객체들  -->
+    <!-- 1. WINDOW 최상위 객체 -->
+    <!-- 주요 메소드들 -->
+     <!-- 1) open, close -->
+      <button onclick="aaa()">naver</button>
+      <script>
+        function aaa(){
+            // window.open('https://www.naver.com');  //새탭으로 열림 target="_blank"(default)
+            // window.open('https://www.naver.com',"_self");  //두번째 파라미터
+            //별도의 브라우저 창으로 열고 싶다면, 세번째 파라미터가 필요
+            window.open('https://wwww.naver.com', '_blank', 'width=500, height=200, left=200, top=150');
+
+
+        }
+      </script>
+
+      <!-- 윈도우 창 열고 닫기 -->
+       <button onclick="bbb()">open window</button>
+       <button onclick="ccc()">close window</button>
+       <script>
+        var win; //전역변수
+        function bbb(){
+            win= window.open('','','width=500, height=200');
+            win.document.write('오늘의 특가');
+
+        }
+
+        function ccc(){
+            win.close();
+        }
+        function ddd(){
+            win.moveTo(300,100);
+
+        }
+        function eee(){
+            win.moveBy(10,20);
+
+        }
+       </script>
+       <!-- 2)별도의 윈도우 창 움직이기 -->
+        <button onclick="ddd()">move to</button>
+        <button onclick="eee()">move by</button>
+
+        <hr>
+
+        <!-- 3) setTimeout, setInterval, clearInterval -->
+         <button onclick="fff()">3초후에 경고창 보이기</button>
+         <script>
+            function fff(){
+                window.setTimeout(function(){
+                    alert('3초경과!!');
+                }, 3000);   //3000ms
+
+            }
+         </script>
+         <hr>
+
+         <input type="text" value="0" id="in1"><br><br>
+         <button onclick="ggg()">1초마다 카운트 증가</button>
+         <button onclick="hhh()">1초마다 카운트 종료</button>
+         <script>
+            //1초마다 카운트 증가 코드를 가진 함수 설계(정의)
+            function show(){
+                var in1= document.getElementById('in1');
+                in1.value= window.parseInt(in1.value) + 1;
+            }
+
+            var a= undefined;
+
+            function ggg(){
+                if(a!= undefined){
+                return;
+                }
+                a= setInterval(show , 1000);  //show()=> ()로 호출하몀 안됨. 나중에 실행할 show함수를 등록.
+            }
+
+            function hhh(){
+                clearInterval(a);
+                a= undefined;
+            }
+
+         </script>
+
+
+
+
+     
+
+    <!-- 2. document : 웹의 문서 영역을 담당-->
+
+    <!-- 3. screen -->
+    <hr>
+    <script>
+        //모니터의 사이즈 정보담당
+        document.write('화면 해상도 :' + window.screen.width + ","+ window.screen.height + "<br>");
+        document.write('작업표시줄 제외한 화면 사이즈 :' + window.screen.availWidth + ","+ window.screen.availHeight + "<br>");
+    </script>
+    <button onclick="fullwindow">전체화면 사이즈 새로운 윈도우 열기</button>
+    <script>
+        function fullwindow(){
+            var spec= 'width='+screen.availWidth + "," + "height=" + screen.availHeight;
+            open('','',spec);
+        }
+    </script>
+    <!-- 웹 브라우저 창의 크기를 알고 싶다면 -->
+     <br>
+     <script>
+        document.write('브라우저 전체 사이즈 : ' + window.outerWidth + "," + window.outerHeight + "<br>");
+        document.write('브라우저 document 사이즈 : ' + window.innerWidth + "," + window.innerHeight + "<br>");
+     </script>
+
+
+    <!-- 4. location : url 정보를 담당-->
+     <hr>
+     <h3>location 객체 속성들</h3>
+     <script>
+        document.write(window.location.href+"<br>");  //url 전체 경로
+        document.write(window.location.protocol+"<br>") //프로토콜 명
+        document.write(window.location.pathname+"<br>")  //경로
+        document.write(window.location.host+"<br>")  //도메인 주소
+     </script>
+
+     <button onclick="aa()">새로운 문서 열기</button>
+     <button onclick="bb()">새로운 문서를 대체해서 열기</button>
+     <button onclick="cc()">현재문서 다시열기(새로고침)</button>
+     <!-- location객체위 주요 기능메소드 -->
+      <script>
+        function aa(){
+            location.assign('https://www.naver.com'); //뒤로가기 있음
+
+        }
+        function bb(){
+            location.replace('https://www.naver.com'); //뒤로가기 없음
+            
+        }
+        function cc(){
+            location.reload();
+            
+        }
+      </script>
+
+
+    <!-- 5. history :방문기록 -->
+     <hr>
+     <script>
+        document.write('방문한 페이지 수 :' + history.length + "<br>");
+
+        function dd(){
+            history.back(); 
+        }
+        function ee(){
+            history.forward(); 
+        }
+        function ff(){
+            history.go(2);  //음수 쓰면 뒤로 몇칸
+        }
+     </script>
+     <button onclick="dd()">뒤로</button>
+     <button onclick="ee()">앞으로</button>
+     <button onclick="ff()">2칸앞으로</button>
+
+
+    <!-- 6. navigator : 브라우저의 정보. 위도경도, 웹캠사용-->
+     <hr>
+     <script>
+        document.write('브라우저의 코드명 :' + navigator.appCodeName + "<br>");
+        document.write('브라우저의 종류 :' + navigator.appName + "<br>");
+        document.write('브라우저의 버전 :' + navigator.appName + "<br>");
+        document.write('브라우저의 플랫폼 :' + navigator.platform + "<br>");
+        document.write('브라우저의 에이전트 :' + navigator.userAgent + "<br>");
+     </script>
+    
+</body>
+</html>

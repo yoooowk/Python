@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js object</title>
+
+    <script>
+        // js에서 객체를 만드는 2가지 방법
+        // 1.리터럴 객체 [객체의 멤버를 설계하면서 생성하는 방식]
+        var person= {
+            name: 'sam',
+            age: 20,
+
+            // 멤버함수 기능- 메소드 method
+            show: function(){
+                // 멥버를 사용할때는 반드시 this키워드 사용 [파이썬에서는 self]
+                document.write('show: ' + this.name + "," + this.age + "<br>");
+            }
+
+            // 일반 선언적 함수로 메소드를 만들려고 하면 에러.
+            // function aaa(){
+
+            // }
+
+        }
+        // 객체 멤버출력
+        document.write('name: ' + person.name + "<br>");
+        document.write('age: ' + person.age + "<br>");
+
+        // 객체의 멤버함수 호출
+        person.show();
+
+        // 만약 새로운 person개체가 또 필요하면 다시 멤버를 설계하면서 생성해야
+        var person2={
+            name: 'robin',
+            age: 25,
+            show:function(){
+                document.write('show: ' + this.name + "," + this.age + "<br>");
+            },  //  , 찍어야함. 조심...
+            // 파라미터와 리턴이 있는 함수 만들어보기. 두수를 받아 덧셈결과를 리턴해주는 기능 함수
+            add: function(a,b){
+                return a+b;
+                
+            }
+        }
+
+        person2.show();
+
+        // js의 객체는 생성된 후에도 언제든 멤버를 추가할수있음
+        person2.address= 'seoul';
+        document.write(person2.address + "<br>");
+        // 새로운 속성값추가되면 기존의 출력기능 show가 이 값을 제대로 출력못함
+        person2.show();
+
+        // [이름, 나이, 주소]모두를 출력하는 기능함수도 새로이 추가해야
+        person2.output= function(){
+            document.write(this.name + ":" + this.age + "-" + this.address + "<br>");
+
+        }
+        person2.output(); //호출
+        // 파라미터와 리턴이 있는 객체의 멤버함수 사용해보기
+        var n= person2.add(3,5);
+        document.write(n + "<br>");
+
+        document.write('<hr>')
+        // 리터럴 객체는 새로운 객체를 만들때만다 설계를 다시해야함, 이거 짜증
+
+
+        // 2.생성자 함수 기법 [미리 객체의 멤버를 설계해 놓고 필요할때 new키워드로 객체생성]
+        // [이름, 나이, 전공] 정보를 묶어서 관리하는 객체의 설계도 작성하기
+        function Student(){  //생성자함수와 일반함수의 식별 용이하게 하기위해 대문자표기법..
+            //멤버변수 [this키워드 함께]
+            this.name= 'park';
+            this.age= 30;
+            this.major= 'web';
+
+            //멤버함수
+            this.show= function(){
+                document.write('student show:'+this.name+","+this.age+","+this.major+"<br>");
+
+            }
+            //
+            this.setMembers=function(name, age, major){
+                this.name= name;
+                this.age= age;
+                this.major= major;
+            }
+        }
+
+            //설계도면 생성자함수를 작성했다고 제품(객체)가 만들어진것이 아님
+
+            //사용하려면 설계도로 객체를 생성 [즉, 생성자 함술로 객체를 생성]
+            var s= new Student();
+            s.show();
+
+
+            //같은 모양의 다른 속성값...
+            var s2= new Student();
+            s2.name= 'lee';
+            s2.age=20;
+            s2.major= 'data analysis';
+            s2.show();
+
+            //
+            var s3= new Student();
+            s3.setMembers('kim', 23, 'ai');
+            s3.show();
+
+            //매번 객체생성후에 값을 대입하는 기능을 호출하는 행위가 번거로움
+            //생성자 함수에 만들때 멤버값 파라미터로 전달받기
+            function Human(name, age, address){
+                this.name= name;
+                this.age= age;
+                this.address= address;
+                this.show= function(){
+                    document.write(this.name+","+this.age+","+this.address+"<br>");
+
+                }
+                //멤버변수를 만들때 this를 써야하는데 싨로 var키워드를 사용한 경우
+                // var tel= '01010122224'  //이건 멤버변수가 아니고 생성자 함수 지역안에서 사용하는 지역 변수임
+
+            }
+
+            var h= new Human('hong', 23, 'busan');
+            h.show();
+
+            document.write('<hr>');
+
+            //객체이 멤버변수의 값이 또 다른 객체일수도 있음
+            //리터럴 객체로 실습
+            var flight= {
+                airline: 'korean air',
+                number: 777,
+                arrival: {
+                    nation: 'japan',
+                    city: 'tokyo',
+               }
+            }
+            document.write(flight.airline + "<br>");
+            document.write(flight.number+"<br>");
+            document.write(flight.arrival.nation + "<br>");
+            //객체의 멤버변수 접근을 연관배열(파이썬의 딕셔너리와 비슷)의 식별자 방식으로 가능
+            document.write(flight['airline']+"<br>");  //**************
+            document.write('<hr>')
+
+            //in연산자  --객체안에 특정 이름의 멤버가 존재하는지 여부(tue/ false)
+            document.write('airline' in flight);
+            document.write('<br>');
+            if('tel' in Human){
+                document.write('tel속성이 존재합니다');
+
+            }
+
+            //object의 create()기능 --리터럴 객체의 복제 기능 - 리터럴객체도 하나만 설계하고 여러개 사용가능
+            var pp={
+                name:'sam',
+                age:20,
+                show:function(){
+                    document.write(this.name+","+this.age+"<br>");
+                }
+            }
+            //복제 clone..
+            var pp2= Object.create(pp);
+            pp2.name= 'robin';
+            pp2.age= 30;
+
+            pp.show();
+            pp2.show();
+
+            document.write('<hr>');
+
+            // .prototype - 같은 객체들이 공유하고 싶은 멤버를 만들때 사용하는 특별한 멤버
+             function Human(name, age, address){
+                this.name= name;
+                this.age= age;
+            // //멤버함수 -비효율적
+            // this.show= function(){
+            //     document.write(this.name+"<br>");
+            //  }
+            }
+            // person 생성자함수로 만든 객체들이 공유하면서 사용할 멤버메소드 추가하기
+            Person.prototype.show= function(){
+                document.write(this.name+":"+ this.age +"<br>");
+            }
+
+            var p1= new Person('sam', 20);
+            var p2= new Person('robin', 25);
+
+            p1.show();
+            p2.show();
+
+            //여기 까지 사용자(개발자)가 정의하는 객체를 실습함
+            //이제는 js에 이미 내장된 객체를 알아보기
+            //단, 내장된 것들 중에 이미 객체로 생성된 것들도 있고 [document, window, ...]
+            //객체를 만들기 위한 생성자 함수(설계도0만 있는 것도 있음. new키워드로 객체를 ..
+            //이런 생성자 함수 중에서 유용한 것들 알아보기
+            //Date, Number, String, Math,Array
+
+
+
+
+
+
+     
+
+
+
+
+
+    </script>
+
+
+</head>
+<body>
+    
+</body>
+</html>

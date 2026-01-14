@@ -1,0 +1,83 @@
+<!DOCTYPE html> 
+<!-- 이 방식으로 웹 구조를 짜는 시대.... -->
+<html>
+    <head>
+        <title>layout 2 </title>
+        <meta charset="utf-8">
+
+        <style>
+            header{
+                background-color: yellow;
+                color: black;
+                margin: 0px;
+                text-align: center;
+                padding: 5px;
+            }
+
+
+            nav{
+                display: table-cell; 
+                background-color: aquamarine;
+                padding: 15px;
+            }
+            nav figure img{
+                width: 85px;
+                height: 85px;
+            }
+
+            main{
+                display: table-cell;
+                background-color: azure;
+                padding: 15px;
+            }
+
+            footer{
+                background-color: black;
+                color: white;
+                text-align: center;
+                padding: 10px;
+            }
+
+
+
+        </style>
+    </head>
+
+    <body>
+
+        <!-- 레이아웃 구조부터 사용 [의미적인 semantic tag 사용 권장. div와 똑같은 기능의 요소임] -->
+         <header>
+            <h2>Semantic Tag Layout</h2>
+         </header>
+         <nav>
+            <h3>Links</h3>
+            <ul>
+                <li><a href="">google</a></li>
+                <li><a href="">naver</a></li>
+                <li><a href="">daum</a></li>
+            </ul>
+            <figure>
+                <img src="./image/pome.png" alt="pome">
+                <figcaption>pome</figcaption>
+            </figure>
+         </nav>
+         <main>
+            <section>
+                <article>
+                    <h4>TITLE</h4>
+                    <P>Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio, cupiditate adipisci esse cumque maiores aspernatur quo nostrum eos rerum mollitia exercitationem sunt! Pariatur, quia architecto sapiente molestias quisquam explicabo modi!</P>
+                </article>
+
+                <article>
+                    <h4>TITLE</h4>
+                    <P>Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio, cupiditate adipisci esse cumque maiores aspernatur quo nostrum eos rerum mollitia exercitationem sunt! Pariatur, quia architecto sapiente molestias quisquam explicabo modi!</P>
+                </article>
+
+            </section>
+         </main>
+         <footer>
+            Copyright &copy; MBCA 2025
+         </footer>
+        
+    </body>
+</html>

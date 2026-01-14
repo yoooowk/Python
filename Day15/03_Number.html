@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js number</title>
+
+    <script>
+        //2. Numbr생성자 함수
+
+        var a= 10;
+        var b= new Number(10);
+
+        document.write(typeof(a)+"<br>"); 
+        document.write(typeof(b)+"<br>");
+        //자료형이 달라도  == 비교 연산자는 값만 비교해줌
+        document.write(a==b);
+        document.write('<br>');
+
+        //js에서 자료형ㄴ과 값을 ㅗ두 비교해주는 연산자
+        document.write(a===b);
+        document.write('<br>');
+        // 유용한 
+        var num= new Number(123.456);
+
+        //1. 지수 표현법
+        document.write(num + "<br>");
+        document.write(num.toExponential() + "<br>");
+        document.write(num.toExponential(2) + "<br>");
+
+        //2. 소수점 자르기
+        document.write(num.toFixed()+"<br>");
+        document.write(num.toFixed(2)+"<br>"); //소수점 2자리(반올림)
+
+        //3. 진법 변환 표기(string으로 모양만)
+        var num= new Number(10);
+        document.write(num.toString()+"<br>"); //10진법
+        document.write(num.toString(2)+"<br>"); //2진법
+        document.write(num.toString(8)+"<br>");
+        document.write(num.toString(16)+"<br>"); 
+                document.write('<br>');
+                document.write('<hr>');
+
+
+
+        //number 수치형 변수를 자동으로 NUMBER객체로 wrapping되어 처리될수있음
+        var a= 255;
+        document.write(a.toString(16)+"<br>");
+
+        //변수가 아닌 숫자 데이터도 자동 wrapping됨
+        document.write(10.0.toString(2)+"<br>");
+
+        
+
+
+        
+
+        </script>
+
+</head>
+<body>
+    
+</body>
+</html>

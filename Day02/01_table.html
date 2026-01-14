@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>table ex</title>
+    <meta charset="utf-8">
+</head>
+<body>
+
+    <table border="1">
+        <tr>
+            <th>no</th>
+            <th>name</th>
+            <th>message</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>sam</td>
+            <td>hello</td>
+        <tr>
+            <td>2</td>
+            <td>robin</td>
+            <td>nice</td>
+            <!-- 갯수가 다르게 컬럼을 추가해도됨 -->
+            <td>2025_12_15</td>
+        </tr>
+
+        </tr>
+
+
+    </table>
+
+    <hr>
+    <!-- 셀병합 -->
+     <table border="1">
+
+        <!-- 표제목 -->
+         <caption>테이블 제목</caption>
+
+        <tr>
+            <!-- 다음줄이 있어야 늘릴 칸의 사이즈를 계산할수있음 -->
+            <td rowspan="2">111</td>
+            <td colspan="3">222</td>
+            <td>333</td>
+        </tr>
+
+        <tr>
+            <td>444</td>
+            <td>555</td>
+            <td>6666666</td>
+
+     </table>
+     <hr>
+
+     <!-- 테이블 칸안에 다른 요소들 배치 -->
+     <table border="1" width="100%">
+        <tr>
+            <td width="30%">
+                <a href="https://www.naver.com">네이버</a>
+            </td>
+            <td>
+                <ul>
+                    <li>aaa</li>
+                    <li>bbb</li>
+                    <li>ccc</li>
+                </ul>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <!-- 한글은 부모 너비보다 많으면 자동 줄바꿈 -->
+                <p>테이블 안에 어떤 요소든 넣을수 있음. 칸의 너비가 글 내용보다 작으면 자동 줄바꿈?</p>
+                <!-- 영어는 띄어쓰기 기준으로 줄바꿈 함(부모의 width지정값을 무시하고 넓어질수있어 사용에 주의.) -->
+                 <p>asdfa sdgadsgasdgasgasgasgasd gasdgasdgasdgasdgasdgasdgasdgasgasgasgagddddddd</p>
+            </td>
+            <td>
+                <img src="./image/dog.png" alt="dog image" width="70%">
+            </td>
+        </tr>
+
+
+
+     </table>
+
+</body>
+
+</html>

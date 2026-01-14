@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            <meta charset="utf-8">;
+
+        </title>
+    </head>
+    <body>
+        
+        <h2>여러개 파일 전송</h2>
+        <form action="./bbb.php" method="post" enctype="multipart/form-data">
+            <!-- 파일의 확장자 제한 할수 있음 accept -->
+
+        <input type="file" name="aaa[]" multiple="multiple" accept="image/jpeg">
+        <hr>
+        <input type="submit" value="파일전송">
+
+
+    </form>
+
+
+    </body>
+
+
+
+
+</html>

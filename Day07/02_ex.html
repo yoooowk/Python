@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>css 기초</title>
+        <meta charset="utf-8">
+
+        <!-- 스타일을 적욯하는 3가지 방법-->
+        <!-- 1.외부 스타일 시트 [가급적 head영역안에 작성을 권고함]-->
+         <link rel="stylesheet" href="./02_ex.css"> 
+
+         <!-- 2.내부 스타일 시트 -->
+          <style>
+            p{color: red;}
+          </style>
+
+    </head>
+
+    <body>
+        <!-- 3.인라인 스타일(요소의 속성으로 스타일 적용) [내외부 스타일 시트 보다 우선순위 높음]-->
+        
+        <p style="color: green;">Hello world</p>
+
+
+      
+
+    </body>
+
+    <style>
+          p{text-align: center; color: blue;}
+          p{text-align: center; color: blue;}
+
+
+          h1{padding: 10px; background-color: #222;color: #fff;
+        }
+
+    
+    </style>
+    <h1>레드향</h1>
+    <p style="color: blue;">껍질에 붉은 빛이 돌아 레드향이라 불린다.</p>
+    <p>레드향은 한라봉과 귤을 교배한 것으로....</p>
+    <p>비타민c와 비타민 p가 풍부해....</p>
+</html>

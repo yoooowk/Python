@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS ES6</title>
+
+    <script>
+
+        //ECMAScript 2015년에 발표된 버전 : ES2015 or ES6
+
+        //1.변수선언 키워드 추가 : let, const
+        var a=10;
+        document.write(a+"<br>");
+        var a=20;
+        document.write(a+"<br>");
+
+        let b=100;
+        document.write(b+"<br>");
+
+        // let b=200;  //문법적 에러- 실행이안됨
+
+        //변수여서 값 변경은 가능
+
+        // const c=1000;
+        // document.write(c+"<br>");
+
+        //var과의 또 다른 차이점, 변수가 인식되는 범위 차이
+        function aaa(){
+            var n=10;  //지역변수
+            document.write('n:'+n+"<br>");
+        }
+        
+
+        // if(true){
+        //     var m=10;
+        //     document.write('m:'+m+"<br>");
+        // }
+
+        //let과 const는 모든 {}를 지역으로 인식함
+        if(true){
+            let m=10;   //지역변수
+            document.write(m+"<br>");
+        }
+        document.write(m+"<br>");  //예외발생
+       
+
+
+
+    </script>
+
+</head>
+<body>
+    
+</body>
+</html>

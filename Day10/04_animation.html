@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>animation style</title>
+        <meta charset="utf-8">
+
+        <style>
+            #aa{
+                width: 50px;
+                height: 50px;
+                background-color: green;
+                border-radius: 25px;
+
+                /* 요소가 움직이려면, 즉 좌표(left, right, bottom)를 변경할수있엇야 함 */
+                position: absolute;
+                /* left: 0px; top: 0px; */
+
+                /* 설계한 애니메인션 적용 */
+                animation-name: myanim;
+                animation-name: bounce;
+                animation-duration: 3s;
+                animation-iteration-count: 10;
+            }
+            /* 바운스 애니메이션 */
+            @keyframes bounce{
+                0%, 100%{bottom: 0px; left: 0px;
+                animation-timing-function: ease-out;}
+                50% {bottom: 200px;
+                animation-timing-function: ease-in;}
+                
+
+            }
+
+            /* 요소의 움직임을 만들어내는 애니메이션 설계 */
+            @keyframes myanim{
+                0% {left:0px; top:0px;}
+                25% {left: 100px; top: 50px;}
+                50% {left: 200px; top:0px;}
+                75% {left: 100px; top: 25px;}
+                100% {left: 0px; top: 0px;}
+            }
+        </style>
+    </head>
+    <body>
+        
+        <div id="aa"></div>
+    </body>
+</html>
